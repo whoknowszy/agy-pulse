@@ -1,0 +1,9 @@
+{
+  "name": "agy-pulse",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Zero-dependency real-time context, token usage, and subscription quota telemetry plugin for Antigravity",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

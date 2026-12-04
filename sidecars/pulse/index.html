@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGY Pulse</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/preload.js"></script>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-icon" id="brand-icon">
+            <img src="/assets/logo.png" alt="AGY Pulse" id="brand-logo" />
+            <svg class="brand-fallback hidden" id="brand-fallback" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6" opacity="0.45" />
+              <path d="M4.5 12.5h3.2l1.8-4.2 3.1 7.6 2-3.4h4.9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title-line">
+              <span class="brand-name">AGY Pulse</span>
+              <span class="run-pill idle" id="run-pill" title="当前会话运行状态">
+                <span class="run-dot"></span>
+                <span id="run-pill-label">连接中</span>
+              </span>
+            </div>
+            <div class="brand-sub" id="conv-title" title="">正在读取会话...</div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="model-chip hidden" id="header-model-chip" title="当前活跃模型"></span>
+          <button class="icon-btn" id="btn-refresh" type="button" title="立即刷新" aria-label="立即刷新">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M13.2 8a5.2 5.2 0 1 1-1.4-3.55" />
+              <path d="M13.5 2.5v2.7h-2.7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tab-bar" role="tablist" aria-label="AGY Pulse 视图切换">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="context" type="button">
+          <span class="tab-label">实时上下文</span>
+          <span class="tab-badge hidden" id="tab-badge-context"></span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="quota" type="button">
+          <span class="tab-label">额度与 Token</span>
+          <span class="tab-badge hidden" id="tab-badge-quota"></span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="global" type="button">
+          <span class="tab-label">全局统计</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="main-content" id="main-content">
+      <section class="tab-panel active" id="panel-context" role="tabpanel" data-panel="context">
+        <div class="empty-state" id="context-loading">
+          <img class="empty-emblem hidden" id="empty-emblem" src="/assets/empty-pulse.png" alt="" />
+          <div class="pulse-loader" aria-hidden="true"></div>
+          <div class="empty-title">正在读取当前会话遥测数据…</div>
+          <div class="empty-desc">等待模型产生首条响应后，将自动展示实时上下文构成与 Token 账本。</div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-quota" role="tabpanel" data-panel="quota">
+        <div class="empty-state">
+          <div class="pulse-loader" aria-hidden="true"></div>
+          <div class="empty-title">正在同步订阅额度与 Token 账本…</div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-global" role="tabpanel" data-panel="global">
+        <div class="empty-state">
+          <div class="pulse-loader" aria-hidden="true"></div>
+          <div class="empty-title">正在扫描本机历史会话统计…</div>
+          <div class="empty-desc">聚合 Desktop、CLI 与 IDE 最近 7 天 Token 用量。</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar" id="statusbar">
+      <span class="status-left" id="status-sync">就绪</span>
+      <span class="status-right mono" id="status-poll"></span>
+    </footer>
+  </div>
+
+  <div class="chart-tooltip hidden" id="chart-tooltip" role="tooltip"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "agy-pulse-sidecar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs"
+}

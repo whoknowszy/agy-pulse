@@ -1,0 +1,11 @@
+{
+  "agy-pulse-guard": {
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "node ./hooks/context_guard.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

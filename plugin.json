@@ -1,0 +1,12 @@
+{
+  "name": "agy-pulse",
+  "displayName": "AGY Pulse",
+  "version": "0.1.0",
+  "description": "Real-time context breakdown, token telemetry, and subscription quota tracker for Antigravity — 实时监控会话上下文构成、Token 消耗与订阅额度变化。",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "诊断当前会话的上下文膨胀并列出 Top 消耗来源",
+    "分析最近 5 小时的订阅额度与跨端 Token 消耗结构",
+    "排查本会话的缓存命中率与高消耗子智能体并给出优化建议"
+  ]
+}
